@@ -98,7 +98,7 @@ VPN 장비(RADIUS 클라이언트)를 JSON 으로 편집합니다. 저장하면 
 ## 빠른 시작
 
 ```sh
-git clone https://github.com/<계정>/vpn-otp.git
+git clone https://github.com/No-Yeah/vpn-otp-radius.git
 cd vpn-otp
 sudo sh install.sh
 ```
