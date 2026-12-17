@@ -1,0 +1,17 @@
+# vpn-otp 로그 압축 (install.sh 가 덮어씀). 매일 00:00 에 어제 날짜 로그를 tar.gz 하나로 묶어
+# /var/backups/vpn-otp/logs/YYYY/MM 에 두고 로그 서버로 보낸다. 직접 돌리기: systemctl start vpn-otp-logarchive.service
+[Unit]
+Description=vpn-otp daily log archive (yesterday's logs -> tar.gz, local + log server rsync)
+After=network-online.target vpn-otp-helper.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/vpn-otp
+ExecStart=/usr/bin/python3 -I /opt/vpn-otp/bin/vpn-otp-helper job logarchive
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+PrivateTmp=true
+ProtectHome=read-only
+TimeoutStartSec=6h

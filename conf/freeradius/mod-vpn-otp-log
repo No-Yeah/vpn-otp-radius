@@ -1,0 +1,22 @@
+# vpn-otp 가 만든 기록 모듈 (install.sh 가 덮어씀)
+# 관리 웹이 이 파일을 읽어 기록 > VPN 인증, VPN 접속 화면을 만든다. 칸은 탭으로 나눈다.
+# 파일은 날짜별(auth-YYYYMMDD.log)로 나뉜다. 매일 00:00 에 vpn-otp-logarchive 가 어제 파일을 압축하고,
+# 관리 웹이 다 읽은 것을 확인한 뒤 원본을 지운다 (logrotate 를 쓰지 않음).
+# 비밀번호(User-Password)는 절대 남기지 않는다.
+linelog vpnotp_auth_ok {
+	filename = /var/log/vpn-otp-radius/auth-%Y%m%d.log
+	permissions = 0640
+	format = "%S\taccept\t%{Packet-Src-IP-Address}\t%{Calling-Station-Id}\t%{User-Name}\t"
+}
+
+linelog vpnotp_auth_fail {
+	filename = /var/log/vpn-otp-radius/auth-%Y%m%d.log
+	permissions = 0640
+	format = "%S\treject\t%{Packet-Src-IP-Address}\t%{Calling-Station-Id}\t%{User-Name}\t%{Module-Failure-Message}"
+}
+
+linelog vpnotp_acct {
+	filename = /var/log/vpn-otp-radius/acct-%Y%m%d.log
+	permissions = 0640
+	format = "%S\t%{Acct-Status-Type}\t%{Packet-Src-IP-Address}\t%{Calling-Station-Id}\t%{Framed-IP-Address}\t%{Acct-Session-Id}\t%{Acct-Session-Time}\t%{Acct-Terminate-Cause}\t%{User-Name}"
+}

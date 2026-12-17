@@ -1,0 +1,20 @@
+[Unit]
+Description=vpn-otp root helper (VPN accounts, OTP files, FreeRADIUS clients, ufw)
+After=network.target
+Before=vpn-otp-web.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/vpn-otp
+ExecStart=/usr/bin/python3 -I /opt/vpn-otp/bin/vpn-otp-helper
+RuntimeDirectory=vpn-otp
+RuntimeDirectoryMode=0755
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

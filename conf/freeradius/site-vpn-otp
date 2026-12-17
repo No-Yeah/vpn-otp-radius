@@ -1,0 +1,47 @@
+# vpn-otp 가 만든 가상 서버 (install.sh 가 덮어씀. 직접 고치지 마세요)
+# VPN 장비(RADIUS 클라이언트) → PAP(User-Password = 비밀번호+OTP 6자리) → PAM(/etc/pam.d/radiusd)
+server vpn-otp {
+	listen {
+		type = auth
+		ipaddr = *
+		port = 1812
+	}
+	listen {
+		type = acct
+		ipaddr = *
+		port = 1813
+	}
+
+	authorize {
+		filter_username
+		preprocess
+		if (!&User-Password) {
+			reject
+		}
+		update control {
+			&Auth-Type := PAM
+		}
+	}
+
+	authenticate {
+		Auth-Type PAM {
+			pam
+		}
+	}
+
+	preacct {
+		preprocess
+		acct_unique
+	}
+
+	accounting {
+		vpnotp_acct
+	}
+
+	post-auth {
+		vpnotp_auth_ok
+		Post-Auth-Type REJECT {
+			vpnotp_auth_fail
+		}
+	}
+}

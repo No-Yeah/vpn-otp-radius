@@ -1,0 +1,11 @@
+# vpn-otp 로그 압축 일정: 매일 00:00:00. 서버가 꺼져 있었으면 켜진 뒤 바로 (Persistent).
+[Unit]
+Description=vpn-otp daily log archive at 00:00
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

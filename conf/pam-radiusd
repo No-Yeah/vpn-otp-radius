@@ -1,0 +1,11 @@
+# vpn-otp: FreeRADIUS 가 VPN 로그인을 확인하는 PAM 설정 (install.sh 가 만듦. 직접 고치지 마세요)
+# 1) vpnotp 그룹 계정만  2) 로그인 임시 중지(vpnotp-hold)·비밀번호 사용 기간 지남(vpnotp-expired)이 아니면
+# 3) OTP 임시 중지(vpnotp-nootp)가 아니면 끝 6자리를 OTP 로 확인  4) 나머지를 리눅스 비밀번호로 확인
+auth     requisite                   pam_succeed_if.so quiet user ingroup vpnotp
+auth     requisite                   pam_succeed_if.so quiet user notingroup vpnotp-hold
+auth     requisite                   pam_succeed_if.so quiet user notingroup vpnotp-expired
+auth     [success=1 default=ignore]  pam_succeed_if.so quiet user ingroup vpnotp-nootp
+auth     requisite                   pam_google_authenticator.so forward_pass secret=/var/lib/vpn-otp/otp/${USER} user=freerad
+auth     required                    pam_unix.so try_first_pass
+account  requisite                   pam_succeed_if.so quiet user ingroup vpnotp
+account  required                    pam_unix.so

@@ -1,0 +1,11 @@
+# vpn-otp 시스템·설정 백업 일정 (기본 매일 01:30). 관리 웹이 vpn-otp-backup.timer.d/schedule.conf 로 바꾼다.
+[Unit]
+Description=vpn-otp daily system and settings backup
+
+[Timer]
+OnCalendar=*-*-* 01:30:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

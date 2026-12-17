@@ -1,0 +1,17 @@
+# vpn-otp 시스템·설정 백업 (install.sh 가 덮어씀). 시각은 관리 웹 설정 > 백업에서 바꾸며
+# vpn-otp-backup.timer.d/schedule.conf 에 적힌다. 직접 돌리기: systemctl start vpn-otp-backup.service
+[Unit]
+Description=vpn-otp system and settings backup (local + backup server rsync)
+After=network-online.target vpn-otp-helper.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/vpn-otp
+ExecStart=/usr/bin/python3 -I /opt/vpn-otp/bin/vpn-otp-helper job backup
+Nice=10
+IOSchedulingClass=idle
+UMask=0077
+PrivateTmp=true
+ProtectHome=read-only
+TimeoutStartSec=6h
