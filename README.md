@@ -1,4 +1,4 @@
-# vpn-otp
+# vpn-otp-radius
 
 **VPN 장비에 OTP(2단계 인증)를 붙이는 RADIUS 인증 서버입니다.**
 VPN 장비가 RADIUS 로 로그인을 물어보면 **리눅스 비밀번호 + OTP 6자리**를 확인하고,
